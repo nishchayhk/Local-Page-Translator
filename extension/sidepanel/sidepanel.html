@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Page Translator</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">文</div>
+      <div class="brand-copy">
+        <h1>Local Page Translator</h1>
+        <p>No server · No API key · Text stays on this device</p>
+      </div>
+      <span class="privacy-dot" title="Fully local" aria-label="Fully local"></span>
+    </header>
+
+    <section class="page-card" aria-live="polite">
+      <div class="page-card__top">
+        <span class="eyebrow">Current page</span>
+        <span id="connectionBadge" class="status-badge status-badge--muted">Connecting</span>
+      </div>
+      <strong id="pageTitle" class="page-title">Open a webpage to begin</strong>
+      <div class="language-route">
+        <span id="sourceLanguage">Auto detect</span>
+        <span aria-hidden="true">→</span>
+        <span id="targetLanguageLabel">Choose a language</span>
+      </div>
+      <button id="refreshPage" class="text-button" type="button">Refresh page text</button>
+    </section>
+
+    <section id="apiWarning" class="warning-card" hidden>
+      <strong>Chrome's local Translator API is unavailable</strong>
+      <p>Use desktop Chrome 138 or newer. This extension intentionally has no online fallback.</p>
+    </section>
+
+    <section class="control-section">
+      <div class="section-heading">
+        <label class="field-label" for="languageSearch">Translate into</label>
+        <span id="languageCount" class="subtle-label"></span>
+      </div>
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="languageSearch" type="search" placeholder="Search supported languages" autocomplete="off">
+      </div>
+      <select id="languageList" size="8" aria-label="Supported target languages"></select>
+      <div id="popularLanguages" class="quick-languages" aria-label="Popular languages"></div>
+    </section>
+
+    <section id="progressSection" class="progress-card" hidden>
+      <div class="progress-row">
+        <strong id="progressLabel">Preparing page…</strong>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p id="progressDetail">Reading webpage text</p>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div class="button-stack">
+      <button id="translateButton" class="primary-button" type="button" disabled>
+        Start smooth local translation
+      </button>
+      <div class="secondary-actions">
+        <button id="restoreButton" class="secondary-button" type="button" disabled>Restore original</button>
+        <button id="cancelButton" class="secondary-button danger-text" type="button" hidden>Cancel</button>
+      </div>
+    </div>
+
+    <details class="settings-card">
+      <summary>Translation settings</summary>
+      <div class="settings-content">
+        <label class="field-label" for="sourceOverride">Source language</label>
+        <select id="sourceOverride" class="text-input">
+          <option value="auto">Auto detect</option>
+        </select>
+        <p class="field-help">Choose a source manually when the webpage has very little text or detection is incorrect.</p>
+
+        <label class="field-label" for="translationMode">Performance mode</label>
+        <select id="translationMode" class="text-input">
+          <option value="lazy">Smooth — translate visible content while scrolling</option>
+          <option value="full">Whole page — slower and heavier on large pages</option>
+        </select>
+        <p class="field-help">Smooth mode translates the current viewport plus nearby content first, then continues automatically as you scroll.</p>
+
+        <label class="toggle-row">
+          <input id="translateDynamic" type="checkbox" checked>
+          <span>
+            <strong>Translate newly loaded content</strong>
+            <small>Handles many React pages, feeds, menus and infinite-scroll content while the panel remains open.</small>
+          </span>
+        </label>
+      </div>
+    </details>
+
+    <section class="local-info">
+      <strong>Supported locally by Chrome</strong>
+      <p>This build lists only Chrome Translator API languages. The first translation for a language may download a Chrome language pack.</p>
+    </section>
+
+    <footer>
+      Translates normal text, page title, buttons, labels, placeholders, alt text and tooltips. Code blocks, editable fields, canvas text and cross-origin frames are skipped.
+    </footer>
+  </main>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

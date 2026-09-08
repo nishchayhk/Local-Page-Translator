@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Translator Test Page</title>
+  <style>
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.6; color: #182230; }
+    header, section { padding: 24px; margin-bottom: 18px; border: 1px solid #d0d5dd; border-radius: 18px; }
+    button, input { padding: 10px 14px; margin: 5px; }
+    code { padding: 3px 6px; background: #f2f4f7; border-radius: 6px; }
+    .new-card { margin-top: 12px; padding: 16px; border-radius: 12px; background: #eef4ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to the local page translator test</h1>
+    <p>This page contains headings, paragraphs, buttons, form labels, attributes, repeated text, and dynamically loaded content.</p>
+  </header>
+
+  <section>
+    <h2>Public transport information</h2>
+    <p>The next bus arrives in ten minutes. Please keep your ticket ready before boarding the bus.</p>
+    <p>The next bus arrives in ten minutes. Please keep your ticket ready before boarding the bus.</p>
+    <button title="Open travel details">View travel details</button>
+    <img alt="A city bus travelling on a busy road" width="1" height="1">
+  </section>
+
+  <section>
+    <h2>Sample form</h2>
+    <label for="name">Passenger name</label>
+    <input id="name" placeholder="Enter your full name">
+    <input type="submit" value="Submit application">
+    <p>The extension does not translate text typed by the user inside an input field.</p>
+  </section>
+
+  <section>
+    <h2>Skipped technical content</h2>
+    <p>The following code should remain unchanged:</p>
+    <pre><code>const greeting = "Hello world";</code></pre>
+  </section>
+
+  <section>
+    <h2>Long-page smooth mode test</h2>
+    <p>Scroll down after starting translation. Cards near the viewport should translate automatically without translating the entire page at once.</p>
+    <div id="longPageArea"></div>
+  </section>
+
+  <section>
+    <h2>Dynamic content</h2>
+    <p>Click the button after translating the page.</p>
+    <button id="addContent">Load more information</button>
+    <div id="dynamicArea"></div>
+  </section>
+
+  <script>
+    const longPageArea = document.querySelector('#longPageArea');
+    for (let index = 1; index <= 40; index += 1) {
+      const card = document.createElement('article');
+      card.className = 'new-card';
+      card.innerHTML = `<h3>Travel information card ${index}</h3><p>This section is intentionally placed on a long page so viewport-first translation can be tested while scrolling.</p>`;
+      longPageArea.append(card);
+    }
+
+    document.querySelector('#addContent').addEventListener('click', () => {
+      const card = document.createElement('article');
+      card.className = 'new-card';
+      card.innerHTML = '<h3>Newly loaded service update</h3><p>The evening service will operate every fifteen minutes.</p>';
+      document.querySelector('#dynamicArea').append(card);
+    });
+  </script>
+</body>
+</html>
